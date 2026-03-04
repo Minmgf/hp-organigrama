@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organigrama Dpto. TI — HayPlan.co</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+<style>
+  .icon { display:inline-flex; align-items:center; justify-content:center; }
+  .icon svg { width:100%; height:100%; }
+</style>
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #171c2e;
+    --border: #1e2540;
+    --accent: #3b6aff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b35;
+    --accent4: #a855f7;
+    --text: #e8ecf8;
+    --text-muted: #6b7494;
+    --gold: #f5c842;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59,106,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(0,212,170,0.06) 0%, transparent 60%);
+  }
+  header { text-align: center; margin-bottom: 52px; animation: fadeDown 0.7s ease both; }
+  .logo-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(59,106,255,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 16px;
+    background: rgba(59,106,255,0.07);
+  }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(26px,5vw,46px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--text-muted); font-size: 13px; font-weight: 300; letter-spacing: 0.5px; }
+  .phases { display: flex; gap: 12px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap; animation: fadeDown 0.7s 0.1s ease both; }
+  .phase-badge { display: flex; align-items: center; gap: 8px; padding: 7px 18px; border-radius: 30px; font-size: 13px; font-weight: 500; border: 1px solid; }
+  .phase-badge.active { background: rgba(59,106,255,0.1); border-color: rgba(59,106,255,0.4); color: #7ca3ff; }
+  .phase-badge.upcoming { background: rgba(168,85,247,0.08); border-color: rgba(168,85,247,0.3); color: #c084fc; }
+  .phase-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .org-wrapper { display: flex; flex-direction: column; align-items: center; }
+  .leader-node { animation: fadeUp 0.6s 0.2s ease both; }
+  .leader-card {
+    background: linear-gradient(135deg, #1a2040 0%, #131830 100%);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px; padding: 24px 40px;
+    text-align: center; min-width: 250px;
+    box-shadow: 0 4px 24px rgba(59,106,255,0.1), 0 1px 4px rgba(0,0,0,0.06);
+    position: relative; overflow: hidden;
+  }
+  .leader-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .leader-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; margin: 0 auto 12px; box-shadow: 0 0 20px rgba(59,106,255,0.4); }
+  .leader-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .leader-role { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  .tags-row { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .connector-down { width: 2px; height: 36px; background: linear-gradient(180deg, var(--accent) 0%, var(--border) 100%); margin: 0 auto; }
+  .connector-neutral { width: 2px; height: 36px; background: var(--border); margin: 0 auto; }
+  .fast-ticket-row {
+    background: linear-gradient(135deg, rgba(245,200,66,0.05) 0%, rgba(245,200,66,0.02) 100%);
+    border: 1px solid rgba(245,200,66,0.22);
+    border-radius: 12px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; max-width: 1100px; flex-wrap: wrap;
+  }
+  .ft-icon { width:16px; height:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ft-label { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .ft-desc { font-size: 12px; color: var(--text-muted); font-weight: 300; flex: 1; min-width: 160px; }
+  .ft-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ft-chip { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(245,200,66,0.25); color: var(--gold); background: rgba(245,200,66,0.06); }
+  .section-label { text-align: center; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin: 0 0 20px; display: flex; align-items: center; gap: 12px; justify-content: center; width: 100%; max-width: 1100px; }
+  .section-label::before, .section-label::after { content: ''; flex: 1; max-width: 140px; height: 1px; background: var(--border); }
+  .team-section { width: 100%; max-width: 1100px; animation: fadeUp 0.6s 0.4s ease both; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  .member-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: all 0.25s ease; position: relative; overflow: hidden; }
+  .member-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .c-blue::after { background: var(--accent); }
+  .c-teal::after { background: var(--accent2); }
+  .c-orange::after { background: var(--accent3); }
+  .c-purple::after { background: var(--accent4); }
+  .member-card:hover { border-color: rgba(255,255,255,0.1); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); background: var(--surface2); }
+  .member-header { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+  .member-avatar { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; font-family: 'Syne', sans-serif; flex-shrink: 0; }
+  .c-blue .member-avatar { background: rgba(59,106,255,0.14); color: var(--accent); }
+  .c-teal .member-avatar { background: rgba(0,212,170,0.12); color: var(--accent2); }
+  .c-orange .member-avatar { background: rgba(255,107,53,0.12); color: var(--accent3); }
+  .c-purple .member-avatar { background: rgba(168,85,247,0.12); color: var(--accent4); }
+  .member-role { font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+  .member-phase { font-size: 10px; color: var(--text-muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+  .fn-list { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .fn-list li { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #b0b8d8; }
+  .fn-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+  .c-blue .fn-dot { background: var(--accent); }
+  .c-teal .fn-dot { background: var(--accent2); }
+  .c-orange .fn-dot { background: var(--accent3); }
+  .c-purple .fn-dot { background: var(--accent4); }
+  .tag { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; border: 1px solid; }
+  .tag.doc   { background: rgba(124,163,255,0.1); color: #7ca3ff; border-color: rgba(124,163,255,0.25); }
+  .tag.back  { background: rgba(0,212,170,0.1); color: #00d4aa; border-color: rgba(0,212,170,0.25); }
+  .tag.front { background: rgba(255,107,53,0.1); color: #ff6b35; border-color: rgba(255,107,53,0.25); }
+  .tag.test  { background: rgba(249,168,212,0.1); color: #f9a8d4; border-color: rgba(249,168,212,0.25); }
+  .tag.devop { background: rgba(245,200,66,0.08); color: var(--gold); border-color: rgba(245,200,66,0.2); }
+  .tag.db    { background: rgba(134,239,172,0.1); color: #86efac; border-color: rgba(134,239,172,0.25); }
+  .fase2-section { width: 100%; max-width: 1100px; animation: fadeUp 0.6s 0.6s ease both; }
+  .fase2-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .fase2-card { background: rgba(168,85,247,0.04); border: 1px dashed rgba(168,85,247,0.22); border-radius: 13px; padding: 16px; opacity: 0.85; transition: all 0.25s; }
+  .fase2-card:hover { opacity: 1; border-style: solid; border-color: rgba(168,85,247,0.4); background: rgba(168,85,247,0.08); }
+  .pending-tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent4); border: 1px solid rgba(168,85,247,0.3); padding: 2px 7px; border-radius: 8px; margin-bottom: 8px; }
+  .f2-avatar { width: 32px; height: 32px; border-radius: 8px; background: rgba(168,85,247,0.12); color: var(--accent4); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; font-family: 'Syne', sans-serif; }
+  .f2-role { font-family: 'Syne', sans-serif; font-size: 11.5px; font-weight: 700; color: #c084fc; line-height: 1.3; }
+  .f2-fn { font-size: 11px; color: var(--text-muted); line-height: 1.9; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 44px; animation: fadeUp 0.6s 0.8s ease both; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-muted); }
+  .ldot { width: 8px; height: 8px; border-radius: 50%; }
+  footer { text-align: center; margin-top: 44px; font-size: 11px; color: var(--text-muted); letter-spacing: 1px; font-weight: 300; animation: fadeUp 0.6s 1s ease both; }
+  footer strong { color: var(--accent); font-weight: 600; }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width: 900px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .fase2-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .fase2-grid { grid-template-columns: 1fr 1fr; }
+    .leader-card { padding: 18px 20px; min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-tag">HayPlan.co Group SAS</div>
+  <h1>Departamento de <span>Tecnología</span></h1>
+  <p class="subtitle">Propuesta de estructura organizacional · Expansión en 2 fases</p>
+</header>
+
+<div class="phases">
+  <div class="phase-badge active"><span class="phase-dot"></span>Fase 1 — Equipo actual (2) + 4 nuevos = 6 en total</div>
+  <div class="phase-badge upcoming"><span class="phase-dot"></span>Fase 2 — +2 adicionales = 8 en total</div>
+</div>
+
+<div class="org-wrapper">
+
+  <!-- LÍDER -->
+  <div class="leader-node">
+    <div class="leader-card">
+      <div class="leader-avatar">MR</div>
+      <div class="leader-name">Manuel</div>
+      <div class="leader-role">Líder Departamento TI</div>
+      <div class="tags-row">
+        <span class="tag doc">Docs</span>
+        <span class="tag back">Back</span>
+        <span class="tag db">DB</span>
+        <span class="tag front">Front</span>
+        <span class="tag test">Test</span>
+        <span class="tag devop">DevOps</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector-down"></div>
+
+  <!-- FAST TICKETS -->
+  <div class="fast-ticket-row">
+    <span class="ft-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+    <span class="ft-label">Línea Fast Tickets</span>
+    <span class="ft-desc">Mantenimiento, correcciones y modificaciones en proyectos existentes — rotación semanal del equipo asignado</span>
+    <div class="ft-chips">
+      <span class="ft-chip">Dev 01</span>
+      <span class="ft-chip">Dev 02</span>
+      <span class="ft-chip">Dev 03</span>
+      <span class="ft-chip">Dev 04</span>
+      <span class="ft-chip">Dev 05</span>
+    </div>
+  </div>
+
+  <div class="connector-neutral"></div>
+
+  <div class="section-label">Fase 1 — Dev existente + 4 nuevos por contratar (6 en total con el líder)</div>
+
+  <!-- EQUIPO FASE 1 -->
+  <div class="team-section">
+    <div class="team-grid">
+
+      <!-- DEV EXISTENTE -->
+      <div class="member-card c-teal" style="border-color: rgba(0,212,170,0.35);">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(0,212,170,0.35);padding:2px 7px;border-radius:8px;">Actual</div>
+        <div class="member-header">
+          <div class="member-avatar">01</div>
+          <div>
+            <div class="member-role">Dev Full Stack<br>(Existente)</div>
+            <div class="member-phase">En equipo hoy</div>
+          </div>
+        </div>
+        <ul class="fn-list">
+          <li><span class="fn-dot"></span>Documentación inicial</li>
+          <li><span class="fn-dot"></span>Desarrollo Frontend</li>
+          <li><span class="fn-dot"></span>Testing & QA funcional</li>
+        </ul>
+        <div class="tags-row" style="justify-content:flex-start;gap:5px;">
+          <span class="tag doc">Docs</span>
+          <span class="tag front">Front</span>
+          <span class="tag test">Test</span>
+        </div>
+      </div>
+
+      <!-- NUEVOS x4 -->
+      <div class="member-card c-blue">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7ca3ff;border:1px solid rgba(59,106,255,0.3);padding:2px 7px;border-radius:8px;">Por contratar</div>
+        <div class="member-header">
+          <div class="member-avatar">02</div>
+          <div>
+            <div class="member-role">Dev Backend<br>& Base de Datos</div>
+            <div class="member-phase">Nuevo · Fase 1</div>
+          </div>
+        </div>
+        <ul class="fn-list">
+          <li><span class="fn-dot"></span>Desarrollo Backend (APIs)</li>
+          <li><span class="fn-dot"></span>Diseño y gestión BD</li>
+          <li><span class="fn-dot"></span>Documentación técnica</li>
+        </ul>
+        <div class="tags-row" style="justify-content:flex-start;gap:5px;">
+          <span class="tag back">Back</span>
+          <span class="tag db">DB</span>
+          <span class="tag doc">Docs</span>
+        </div>
+      </div>
+
+      <div class="member-card c-orange">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);border:1px solid rgba(255,107,53,0.3);padding:2px 7px;border-radius:8px;">Por contratar</div>
+        <div class="member-header">
+          <div class="member-avatar">03</div>
+          <div>
+            <div class="member-role">Dev Frontend<br>& QA Tester</div>
+            <div class="member-phase">Nuevo · Fase 1</div>
+          </div>
+        </div>
+        <ul class="fn-list">
+          <li><span class="fn-dot"></span>Desarrollo Frontend</li>
+          <li><span class="fn-dot"></span>Testing automatizado</li>
+          <li><span class="fn-dot"></span>BD (queries, optimización)</li>
+        </ul>
+        <div class="tags-row" style="justify-content:flex-start;gap:5px;">
+          <span class="tag front">Front</span>
+          <span class="tag test">Test</span>
+          <span class="tag db">DB</span>
+        </div>
+      </div>
+
+      <div class="member-card c-purple">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent4);border:1px solid rgba(168,85,247,0.25);padding:2px 7px;border-radius:8px;">Por contratar</div>
+        <div class="member-header">
+          <div class="member-avatar">04</div>
+          <div>
+            <div class="member-role">Dev Backend<br>& DevOps</div>
+            <div class="member-phase">Nuevo · Fase 1</div>
+          </div>
+        </div>
+        <ul class="fn-list">
+          <li><span class="fn-dot"></span>Backend (integraciones)</li>
+          <li><span class="fn-dot"></span>DevOps (CI/CD, infra)</li>
+          <li><span class="fn-dot"></span>Documentación inicial</li>
+        </ul>
+        <div class="tags-row" style="justify-content:flex-start;gap:5px;">
+          <span class="tag back">Back</span>
+          <span class="tag devop">DevOps</span>
+          <span class="tag doc">Docs</span>
+        </div>
+      </div>
+
+      <div class="member-card c-blue">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7ca3ff;border:1px solid rgba(59,106,255,0.3);padding:2px 7px;border-radius:8px;">Por contratar</div>
+        <div class="member-header">
+          <div class="member-avatar">05</div>
+          <div>
+            <div class="member-role">Dev Full Stack<br>& Testing</div>
+            <div class="member-phase">Nuevo · Fase 1</div>
+          </div>
+        </div>
+        <ul class="fn-list">
+          <li><span class="fn-dot"></span>Back + Front (fullstack)</li>
+          <li><span class="fn-dot"></span>Testing E2E / unit</li>
+          <li><span class="fn-dot"></span>Documentación inicial</li>
+        </ul>
+        <div class="tags-row" style="justify-content:flex-start;gap:5px;">
+          <span class="tag back">Back</span>
+          <span class="tag front">Front</span>
+          <span class="tag doc">Docs</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="connector-neutral" style="background: linear-gradient(180deg, var(--border), rgba(168,85,247,0.22));"></div>
+
+  <div class="section-label" style="color:#9b71e8;">Fase 2 — 2 integrantes adicionales (expansión futura · 8 en total)</div>
+
+  <!-- EQUIPO FASE 2 -->
+  <div class="fase2-section">
+    <div class="fase2-grid" style="grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center;">
+
+      <div class="fase2-card">
+        <div class="pending-tag">Por contratar</div>
+        <div class="f2-header">
+          <div class="f2-avatar">07</div>
+          <div class="f2-role">Especialista DevOps / Infra</div>
+        </div>
+        <div class="f2-fn">DevOps · Back · DB</div>
+      </div>
+
+      <div class="fase2-card">
+        <div class="pending-tag">Por contratar</div>
+        <div class="f2-header">
+          <div class="f2-avatar">08</div>
+          <div class="f2-role">QA / Test Engineer Senior</div>
+        </div>
+        <div class="f2-fn">Test · Docs · Front</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- LEYENDA -->
+<!-- CRONOGRAMA ROTACIONES -->
+<div class="rot-section">
+
+  <div class="rot-header">
+    <div class="rot-title-wrap">
+      <span class="rot-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+      <div>
+        <div class="rot-title">Cronograma de Rotaciones — Línea Fast Tickets</div>
+        <div class="rot-subtitle">Ciclo mensual · 1 dev asignado por semana · proyectos en curso protegidos</div>
+      </div>
+    </div>
+    <div class="rot-rules-btn" onclick="toggleRules()">Ver reglas de rotación ▾</div>
+  </div>
+
+  <!-- REGLAS -->
+  <div class="rot-rules" id="rotRules">
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <div class="rule-title">Protección de proyectos activos</div>
+          <div class="rule-desc">Si el dev asignado a Fast Tickets está en una entrega crítica esa semana, el Líder TI puede intercambiar con el dev de menor carga sin alterar el ciclo.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="rule-title">Límite de tiempo en Fast Tickets</div>
+          <div class="rule-desc">El dev en rotación dedica máximo <strong>60% de su jornada</strong> a fast tickets. El 40% restante mantiene sus responsabilidades en proyectos asignados.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div>
+          <div class="rule-title">Tickets urgentes (hotfix)</div>
+          <div class="rule-desc">Si un ticket afecta producción, el Líder TI interviene directamente. El dev en rotación solo toma tickets de mantenimiento no crítico.</div>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+        <div>
+          <div class="rule-title">Registro de handoff</div>
+          <div class="rule-desc">Al finalizar la semana, el dev saliente entrega un resumen de tickets abiertos, pendientes y contexto al siguiente en rotación.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA ROTACIONES -->
+  <div class="rot-table-wrap">
+    <table class="rot-table">
+      <thead>
+        <tr>
+          <th>Semana</th>
+          <th>Dev en Fast Tickets</th>
+          <th>Carga máx. FT</th>
+          <th>Proyectos que continúa</th>
+          <th>Restricción / Condición</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="week-badge">Sem 1</span></td>
+          <td><span class="dev-chip teal">Dev 01 <span class="dev-sub">Existente</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:60%;background:var(--accent2)"></span></span> 60%</td>
+          <td class="proj-cell">Front · Test</td>
+          <td class="cond-cell">No asignar si tiene entrega de sprint esa semana</td>
+          <td><span class="status-badge active">Activo</span></td>
+        </tr>
+        <tr>
+          <td><span class="week-badge">Sem 2</span></td>
+          <td><span class="dev-chip blue">Dev 02 <span class="dev-sub">Back & DB</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:60%;background:var(--accent)"></span></span> 60%</td>
+          <td class="proj-cell">Back · DB · Docs</td>
+          <td class="cond-cell">Priorizar tickets de tipo backend/DB acorde a su perfil</td>
+          <td><span class="status-badge pending">En cola</span></td>
+        </tr>
+        <tr>
+          <td><span class="week-badge">Sem 3</span></td>
+          <td><span class="dev-chip orange">Dev 03 <span class="dev-sub">Front & QA</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:60%;background:var(--accent3)"></span></span> 60%</td>
+          <td class="proj-cell">Front · Test · DB</td>
+          <td class="cond-cell">Ideal para tickets de UI, bugs visuales o regresiones</td>
+          <td><span class="status-badge pending">En cola</span></td>
+        </tr>
+        <tr>
+          <td><span class="week-badge">Sem 4</span></td>
+          <td><span class="dev-chip purple">Dev 04 <span class="dev-sub">Back & DevOps</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:60%;background:var(--accent4)"></span></span> 60%</td>
+          <td class="proj-cell">Back · DevOps · Docs</td>
+          <td class="cond-cell">Evitar en semanas con despliegues programados a producción</td>
+          <td><span class="status-badge pending">En cola</span></td>
+        </tr>
+        <tr class="row-alt">
+          <td><span class="week-badge">Sem 5+</span></td>
+          <td><span class="dev-chip blue2">Dev 05 <span class="dev-sub">Full Stack</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:60%;background:#60a5fa)"></span></span> 60%</td>
+          <td class="proj-cell">Back · Front · Docs</td>
+          <td class="cond-cell">Comodín: puede apoyar cualquier tipo de ticket por perfil fullstack</td>
+          <td><span class="status-badge pending">En cola</span></td>
+        </tr>
+        <tr class="row-reserve">
+          <td><span class="week-badge gold">Reserva</span></td>
+          <td><span class="dev-chip gold-chip">Líder TI <span class="dev-sub">Manuel</span></span></td>
+          <td><span class="pct-bar"><span class="pct-fill" style="width:20%;background:var(--gold)"></span></span> 20%</td>
+          <td class="proj-cell">Todos los proyectos</td>
+          <td class="cond-cell">Solo interviene en hotfix críticos o cuando ningún dev puede cubrir</td>
+          <td><span class="status-badge reserve">Reserva</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CICLO VISUAL -->
+  <div class="cycle-wrap">
+    <div class="cycle-title">Ciclo mensual de rotación</div>
+    <div class="cycle-track">
+      <div class="cycle-node c-teal">
+        <div class="cn-num">S1</div>
+        <div class="cn-name">Dev 01</div>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-node c-blue">
+        <div class="cn-num">S2</div>
+        <div class="cn-name">Dev 02</div>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-node c-orange">
+        <div class="cn-num">S3</div>
+        <div class="cn-name">Dev 03</div>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-node c-purple">
+        <div class="cn-num">S4</div>
+        <div class="cn-name">Dev 04</div>
+      </div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-node c-blue2">
+        <div class="cn-num">S5</div>
+        <div class="cn-name">Dev 05</div>
+      </div>
+      <div class="cycle-arrow">↺</div>
+    </div>
+    <div class="cycle-note" style="display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> El ciclo reinicia cada 5 semanas · El Líder TI no rota, solo actúa como reserva de contingencia</div>
+  </div>
+
+</div>
+
+<style>
+  .rot-section {
+    width: 100%; max-width: 1100px;
+    margin: 48px auto 0;
+    animation: fadeUp 0.6s 0.7s ease both;
+  }
+  .rot-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .rot-title-wrap { display: flex; align-items: flex-start; gap: 12px; }
+  .rot-icon { width:22px; height:22px; margin-top: 2px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .rule-icon { width:18px; height:18px; flex-shrink: 0; margin-top: 1px; display:flex; align-items:center; justify-content:center; }
+  .rot-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .rot-subtitle { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+  .rot-rules-btn {
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    color: var(--accent); border: 1px solid rgba(59,106,255,0.3);
+    padding: 6px 14px; border-radius: 20px; cursor: pointer;
+    background: rgba(59,106,255,0.07); white-space: nowrap;
+    transition: all 0.2s; user-select: none;
+  }
+  .rot-rules-btn:hover { background: rgba(59,106,255,0.1); }
+  .rot-rules {
+    display: none;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  }
+  .rot-rules.open { display: block; }
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rule-item { display: flex; gap: 12px; align-items: flex-start; }
+  .rule-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .rule-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+  .rule-desc strong { color: var(--text); }
+
+  /* TABLE */
+  .rot-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px; }
+  .rot-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rot-table thead tr { background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .rot-table th { padding: 12px 14px; text-align: left; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+  .rot-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .rot-table tbody tr:last-child td { border-bottom: none; }
+  .rot-table tbody tr:hover td { background: rgba(59,106,255,0.05); }
+  .row-alt td { background: rgba(59,106,255,0.03); }
+  .row-reserve td { background: rgba(245,200,66,0.04); }
+
+  .week-badge { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); }
+  .week-badge.gold { color: var(--gold); }
+
+  .dev-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .dev-sub { font-size: 9px; font-weight: 400; opacity: 0.7; }
+  .dev-chip.teal  { background: rgba(0,212,170,0.1); color: var(--accent2); border: 1px solid rgba(0,212,170,0.2); }
+  .dev-chip.blue  { background: rgba(59,106,255,0.1); color: #7ca3ff; border: 1px solid rgba(59,106,255,0.2); }
+  .dev-chip.orange{ background: rgba(255,107,53,0.1); color: var(--accent3); border: 1px solid rgba(255,107,53,0.2); }
+  .dev-chip.purple{ background: rgba(168,85,247,0.12); color: var(--accent4); border: 1px solid rgba(168,85,247,0.25); }
+  .dev-chip.blue2 { background: rgba(96,165,250,0.1); color: #93c5fd; border: 1px solid rgba(96,165,250,0.2); }
+  .dev-chip.gold-chip { background: rgba(245,200,66,0.08); color: var(--gold); border: 1px solid rgba(245,200,66,0.2); }
+
+  .pct-bar { display: inline-block; width: 52px; height: 5px; background: var(--border); border-radius: 10px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+  .pct-fill { display: block; height: 100%; border-radius: 10px; }
+
+  .proj-cell { color: var(--text-muted); font-size: 11.5px; }
+  .cond-cell { color: var(--text-muted); font-size: 11px; font-style: italic; max-width: 260px; line-height: 1.5; }
+
+  .status-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; }
+  .status-badge.active  { background: rgba(0,212,170,0.12); color: var(--accent2); border: 1px solid rgba(0,212,170,0.35); }
+  .status-badge.pending { background: rgba(30,37,64,0.8); color: var(--text-muted); border: 1px solid var(--border); }
+  .status-badge.reserve { background: rgba(245,200,66,0.1); color: var(--gold); border: 1px solid rgba(245,200,66,0.22); }
+
+  /* CICLO */
+  .cycle-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+  .cycle-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .cycle-track { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .cycle-node { width: 64px; height: 64px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0; }
+  .cycle-node.c-teal  { background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.25); }
+  .cycle-node.c-blue  { background: rgba(59,106,255,0.1); border: 1px solid rgba(59,106,255,0.25); }
+  .cycle-node.c-orange{ background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.25); }
+  .cycle-node.c-purple{ background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.25); }
+  .cycle-node.c-blue2 { background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.25); }
+  .cn-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; }
+  .c-teal .cn-num  { color: var(--accent2); }
+  .c-blue .cn-num  { color: #7ca3ff; }
+  .c-orange .cn-num{ color: var(--accent3); }
+  .c-purple .cn-num{ color: #c084fc; }
+  .c-blue2 .cn-num { color: #93c5fd; }
+  .cn-name { font-size: 9px; color: var(--text-muted); font-weight: 500; }
+  .cycle-arrow { font-size: 16px; color: var(--border); font-weight: 300; }
+  .cycle-note { font-size: 11px; color: var(--text-muted); font-style: italic; font-weight: 300; }
+  @media (max-width: 700px) {
+    .rule-grid { grid-template-columns: 1fr; }
+    .cycle-track { gap: 6px; }
+    .cycle-node { width: 52px; height: 52px; border-radius: 10px; }
+  }
+</style>
+
+<script>
+  function toggleRules() {
+    const el = document.getElementById('rotRules');
+    const btn = document.querySelector('.rot-rules-btn');
+    el.classList.toggle('open');
+    btn.textContent = el.classList.contains('open') ? 'Ocultar reglas ▴' : 'Ver reglas de rotación ▾';
+  }
+</script>
+
+<!-- METODOLOGÍA SCRUM + JIRA -->
+<div class="scrum-section">
+
+  <div class="scrum-header">
+    <div class="scrum-title-wrap">
+      <span class="scrum-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <div>
+        <div class="scrum-title">Metodología Ágil — Scrum</div>
+        <div class="scrum-subtitle">Gestión de proyectos con Jira · Sprints de 2 semanas · Equipo Dpto. TI HayPlan.co</div>
+      </div>
+    </div>
+    <div class="jira-badge">
+      <svg width="14" height="14" viewBox="0 0 32 32" fill="none" style="vertical-align:middle;margin-right:5px"><path d="M15.999 0C7.163 0 0 7.163 0 16c0 8.836 7.163 16 15.999 16C24.837 32 32 24.836 32 16 32 7.163 24.837 0 15.999 0z" fill="#2684FF"/><path d="M22.638 15.24l-6.64-6.638-6.638 6.638 6.638 6.639 6.64-6.639z" fill="#fff"/></svg>
+      Jira Software
+    </div>
+  </div>
+
+  <!-- SPRINT OVERVIEW -->
+  <div class="sprint-overview">
+    <div class="sprint-card">
+      <div class="sp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="sp-val">2 semanas</div>
+      <div class="sp-label">Duración del Sprint</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="sp-val">Lunes</div>
+      <div class="sp-label">Sprint Planning</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="sp-val">Diario · 15 min</div>
+      <div class="sp-label">Daily Standup</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <div class="sp-val">Viernes S2</div>
+      <div class="sp-label">Sprint Review</div>
+    </div>
+    <div class="sprint-card">
+      <div class="sp-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="sp-val">Viernes S2</div>
+      <div class="sp-label">Retrospectiva</div>
+    </div>
+  </div>
+
+  <!-- FLUJO SCRUM -->
+  <div class="scrum-flow-title">Flujo del Sprint</div>
+  <div class="scrum-flow">
+
+    <div class="flow-step">
+      <div class="flow-num">01</div>
+      <div class="flow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+      <div class="flow-name">Product Backlog</div>
+      <div class="flow-desc">Épicas, historias de usuario y bugs priorizados por el Líder TI. Todo vive en Jira como issues.</div>
+      <div class="flow-jira"><span class="jira-chip">Epic</span><span class="jira-chip">Story</span><span class="jira-chip">Bug</span></div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-num">02</div>
+      <div class="flow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="flow-name">Sprint Planning</div>
+      <div class="flow-desc">Se seleccionan issues del backlog, se estiman con Story Points y se asignan a cada dev en Jira.</div>
+      <div class="flow-jira"><span class="jira-chip">Sprint Board</span><span class="jira-chip">Story Points</span></div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step active-step">
+      <div class="flow-num">03</div>
+      <div class="flow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="flow-name">Ejecución del Sprint</div>
+      <div class="flow-desc">Devs mueven sus tareas en el tablero Kanban de Jira: To Do → In Progress → In Review → Done.</div>
+      <div class="flow-jira"><span class="jira-chip accent">Kanban Board</span><span class="jira-chip">Sub-tasks</span></div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-num">04</div>
+      <div class="flow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="flow-name">Review & Demo</div>
+      <div class="flow-desc">Se presenta lo entregado al final del sprint. Gerencia o stakeholders validan los incrementos.</div>
+      <div class="flow-jira"><span class="jira-chip">Release</span><span class="jira-chip">Velocity</span></div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-num">05</div>
+      <div class="flow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="flow-name">Retrospectiva</div>
+      <div class="flow-desc">El equipo identifica qué salió bien, qué mejorar y acciones concretas para el siguiente sprint.</div>
+      <div class="flow-jira"><span class="jira-chip">Action Items</span></div>
+    </div>
+
+  </div>
+
+  <!-- JIRA BOARD -->
+  <div class="jira-section-title">Estructura del tablero Jira</div>
+  <div class="jira-board">
+
+    <div class="jira-col">
+      <div class="jcol-header" style="border-color:#4b5563;color:#9ca3af;display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><line x1="22" y1="12" x2="2" y2="12"/></svg> Backlog</div>
+      <div class="jira-ticket gray">
+        <div class="jt-type epic">EPIC</div>
+        <div class="jt-title">Módulo de Reportes</div>
+        <div class="jt-meta">Sin sprint · Sin asignar</div>
+      </div>
+      <div class="jira-ticket gray">
+        <div class="jt-type story">STORY</div>
+        <div class="jt-title">Login con OAuth2</div>
+        <div class="jt-meta">Sin sprint · Sin asignar</div>
+      </div>
+      <div class="jira-ticket gray">
+        <div class="jt-type bug">BUG</div>
+        <div class="jt-title">Error en paginación</div>
+        <div class="jt-meta">Sin sprint · Sin asignar</div>
+      </div>
+    </div>
+
+    <div class="jira-col">
+      <div class="jcol-header" style="border-color:#4b5563;color:#9ca3af;display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg> To Do</div>
+      <div class="jira-ticket">
+        <div class="jt-type story">STORY</div>
+        <div class="jt-title">Diseño pantalla dashboard</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev teal">Dev 01</span></div>
+      </div>
+      <div class="jira-ticket">
+        <div class="jt-type task">TASK</div>
+        <div class="jt-title">Endpoint GET /users</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev blue">Dev 02</span></div>
+      </div>
+    </div>
+
+    <div class="jira-col">
+      <div class="jcol-header" style="border-color:var(--accent);color:var(--accent);display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> In Progress</div>
+      <div class="jira-ticket active-ticket">
+        <div class="jt-type story">STORY</div>
+        <div class="jt-title">Integración WhatsApp API</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev purple">Dev 04</span></div>
+        <div class="jt-bar"><div class="jt-fill" style="width:65%"></div></div>
+      </div>
+      <div class="jira-ticket active-ticket">
+        <div class="jt-type task">FAST</div>
+        <div class="jt-title">Fix: botón de exportar PDF</div>
+        <div class="jt-meta">Fast Ticket · <span class="jt-dev orange">Dev 03</span></div>
+        <div class="jt-bar"><div class="jt-fill" style="width:40%"></div></div>
+      </div>
+    </div>
+
+    <div class="jira-col">
+      <div class="jcol-header" style="border-color:#a855f7;color:var(--accent4);display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> In Review</div>
+      <div class="jira-ticket">
+        <div class="jt-type story">STORY</div>
+        <div class="jt-title">Filtros tabla de clientes</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev teal">Dev 01</span></div>
+      </div>
+    </div>
+
+    <div class="jira-col">
+      <div class="jcol-header" style="border-color:var(--accent2);color:var(--accent2);display:flex;align-items:center;gap:6px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Done</div>
+      <div class="jira-ticket done-ticket">
+        <div class="jt-type story">STORY</div>
+        <div class="jt-title">Setup CI/CD pipeline</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev purple">Dev 04</span></div>
+      </div>
+      <div class="jira-ticket done-ticket">
+        <div class="jt-type bug">BUG</div>
+        <div class="jt-title">Cors bloqueando requests</div>
+        <div class="jt-meta">Sprint 3 · <span class="jt-dev blue">Dev 02</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROLES SCRUM -->
+  <div class="scrum-roles-title">Roles Scrum en el equipo</div>
+  <div class="scrum-roles">
+    <div class="srole-card">
+      <div class="srole-badge" style="background:rgba(59,106,255,0.12);color:#7ca3ff;border-color:rgba(59,106,255,0.3);">Scrum Master</div>
+      <div class="srole-name">Manuel — Líder TI</div>
+      <div class="srole-desc">Facilita ceremonias, elimina bloqueos del equipo, garantiza el proceso Scrum y coordina con gerencia.</div>
+    </div>
+    <div class="srole-card">
+      <div class="srole-badge" style="background:rgba(0,212,170,0.1);color:var(--accent2);border-color:rgba(0,212,170,0.25);">Product Owner</div>
+      <div class="srole-name">Gerencia / Stakeholder</div>
+      <div class="srole-desc">Define prioridades del backlog, valida entregas en los Sprint Reviews y aprueba releases a producción.</div>
+    </div>
+    <div class="srole-card">
+      <div class="srole-badge" style="background:rgba(168,85,247,0.1);color:var(--accent4);border-color:rgba(168,85,247,0.25);">Development Team</div>
+      <div class="srole-name">Dev 01 → Dev 05</div>
+      <div class="srole-desc">Auto-organizados. Estiman, se asignan tareas en Jira y mueven sus tickets a lo largo del Sprint.</div>
+    </div>
+  </div>
+
+  <!-- MÉTRICAS JIRA -->
+  <div class="jira-metrics">
+    <div class="metric-card">
+      <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div class="metric-label">Velocity Chart</div>
+      <div class="metric-desc">Story Points completados por sprint. Meta inicial: establecer baseline en los primeros 3 sprints.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></div>
+      <div class="metric-label">Burndown Chart</div>
+      <div class="metric-desc">Seguimiento diario del trabajo restante. Detecta bloqueos antes de que afecten la entrega.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></div>
+      <div class="metric-label">Fast Ticket Backlog</div>
+      <div class="metric-desc">Columna separada en Jira etiquetada <code>fast-ticket</code>. Visible para todo el equipo y priorizable.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+      <div class="metric-label">Cumulative Flow</div>
+      <div class="metric-desc">Mide cuellos de botella entre columnas. Ideal para identificar si Review se convierte en bloqueador.</div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  .scrum-section {
+    width: 100%; max-width: 1100px;
+    margin: 48px auto 0;
+    animation: fadeUp 0.6s 0.8s ease both;
+  }
+  .scrum-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+  }
+  .scrum-title-wrap { display: flex; align-items: flex-start; gap: 12px; }
+  .scrum-icon { width:22px; height:22px; margin-top: 2px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .scrum-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .scrum-subtitle { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+  .jira-badge {
+    display: inline-flex; align-items: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: #2684FF; border: 1px solid rgba(38,132,255,0.35);
+    padding: 6px 14px; border-radius: 20px;
+    background: rgba(38,132,255,0.08);
+  }
+
+  /* SPRINT OVERVIEW */
+  .sprint-overview {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin-bottom: 32px;
+  }
+  .sprint-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 12px; text-align: center;
+    transition: border-color 0.2s;
+  }
+  .sprint-card:hover { border-color: rgba(59,106,255,0.3); }
+  .sp-icon { width:20px; height:20px; margin: 0 auto 10px; display:flex; align-items:center; justify-content:center; }
+  .sp-val { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .sp-label { font-size: 10px; color: var(--text-muted); font-weight: 400; letter-spacing: 0.5px; }
+
+  /* FLOW */
+  .scrum-flow-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .scrum-flow {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 14px; flex: 1; min-width: 140px;
+    transition: all 0.2s; 
+  }
+  .flow-step:hover { border-color: rgba(59,106,255,0.3); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(59,106,255,0.12); }
+  .active-step { border-color: rgba(59,106,255,0.4); background: rgba(59,106,255,0.05); }
+  .jira-chip.accent { background: rgba(59,106,255,0.14); color: var(--accent); border-color: rgba(59,106,255,0.3); }
+  .flow-num { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 6px; }
+  .flow-icon { width:20px; height:20px; margin-bottom: 10px; display:flex; align-items:center; justify-content:center; }
+  .flow-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .flow-desc { font-size: 11px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+  .flow-jira { display: flex; flex-wrap: wrap; gap: 4px; }
+  .flow-arrow { font-size: 18px; color: var(--border); align-self: center; flex-shrink: 0; padding-top: 0; }
+  .jira-chip {
+    font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 8px;
+    background: rgba(240,238,234,0.9); color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .jira-chip.accent { background: rgba(59,106,255,0.12); color: var(--accent); border-color: rgba(59,106,255,0.25); }
+
+  /* JIRA BOARD */
+  .jira-section-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .jira-board {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    margin-bottom: 32px;
+  }
+  .jira-col { display: flex; flex-direction: column; gap: 8px; }
+  .jcol-header {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 8px 10px; border-radius: 8px;
+    background: var(--surface2); border-left: 3px solid;
+    margin-bottom: 4px;
+  }
+  .jira-ticket {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 10px 8px;
+    transition: all 0.2s; cursor: default;
+  }
+  .jira-ticket:hover { border-color: rgba(255,255,255,0.1); transform: translateY(-1px); }
+  .jira-ticket.gray { opacity: 0.45; }
+  .jira-ticket.active-ticket { border-color: rgba(59,106,255,0.3); background: rgba(59,106,255,0.05); }
+  .jira-ticket.done-ticket { opacity: 0.55; }
+  .jt-type {
+    font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 1px 5px; border-radius: 4px; display: inline-block; margin-bottom: 5px;
+  }
+  .jt-type.epic  { background: rgba(168,85,247,0.12); color: var(--accent4); }
+  .jt-type.story { background: rgba(59,106,255,0.14); color: var(--accent); }
+  .jt-type.bug   { background: rgba(255,107,53,0.12); color: var(--accent3); }
+  .jt-type.task  { background: rgba(0,212,170,0.12); color: var(--accent2); }
+  .jt-title { font-size: 11px; font-weight: 500; line-height: 1.4; margin-bottom: 5px; color: var(--text); }
+  .jt-meta { font-size: 10px; color: var(--text-muted); }
+  .jt-dev { font-weight: 600; }
+  .jt-dev.teal   { color: var(--accent2); }
+  .jt-dev.blue   { color: #7ca3ff; }
+  .jt-dev.orange { color: var(--accent3); }
+  .jt-dev.purple { color: #c084fc; }
+  .jt-bar { height: 3px; background: var(--border); border-radius: 10px; margin-top: 7px; overflow: hidden; }
+  .jt-fill { height: 100%; background: var(--accent); border-radius: 10px; }
+
+  /* ROLES */
+  .scrum-roles-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+  .scrum-roles { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 28px; }
+  .srole-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .srole-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; border: 1px solid; margin-bottom: 10px; }
+  .srole-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .srole-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* MÉTRICAS */
+  .jira-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .metric-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; transition: all 0.2s; }
+  .metric-card:hover { border-color: rgba(59,106,255,0.25); }
+  .metric-icon { width:20px; height:20px; margin-bottom: 10px; display:flex; align-items:center; justify-content:center; }
+  .metric-label { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+  .metric-desc { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+  .metric-desc code { font-size: 10px; background: rgba(59,106,255,0.1); color: #7ca3ff; padding: 1px 5px; border-radius: 4px; font-family: monospace; }
+
+  @media (max-width: 900px) {
+    .sprint-overview { grid-template-columns: repeat(3,1fr); }
+    .jira-board { grid-template-columns: repeat(3,1fr); }
+    .jira-metrics { grid-template-columns: repeat(2,1fr); }
+    .scrum-roles { grid-template-columns: 1fr; }
+    .scrum-flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 20px; }
+  }
+  @media (max-width: 550px) {
+    .sprint-overview { grid-template-columns: repeat(2,1fr); }
+    .jira-board { grid-template-columns: repeat(2,1fr); }
+    .jira-metrics { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="legend">
+  <span class="legend-item"><span class="ldot" style="background:#7ca3ff"></span>Documentación</span>
+  <span class="legend-item"><span class="ldot" style="background:#00d4aa"></span>Backend</span>
+  <span class="legend-item"><span class="ldot" style="background:#86efac"></span>Base de Datos</span>
+  <span class="legend-item"><span class="ldot" style="background:#ff6b35"></span>Frontend</span>
+  <span class="legend-item"><span class="ldot" style="background:#f9a8d4"></span>Testing / QA</span>
+  <span class="legend-item"><span class="ldot" style="background:#f5c842"></span>DevOps</span>
+</div>
+
+<footer>
+  <p>Propuesta elaborada para <strong>HayPlan.co Group SAS</strong> &nbsp;·&nbsp; Departamento de Tecnología &amp; Desarrollo &nbsp;·&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>
